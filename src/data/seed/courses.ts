@@ -1,0 +1,73 @@
+
+import type { Course } from "@/types/course";
+
+export const seedCourses: Course[] = [
+    {
+        id: "course-001",
+        code: "CAT-ICT-001",
+        name: "Diploma in Information Technology",
+        slug: "diploma-information-technology",
+        description:
+            "A demo programme covering computing, software fundamentals, networking and information systems.",
+        departmentId: "dept-ict",
+        level: "diploma",
+        duration: "2 years",
+        studyModes: ["full-time", "part-time"],
+        tuitionFee: 45000,
+        currency: "KES",
+        status: "active",
+        featured: true,
+        image: "/images/courses/information-technology.jpg",
+    },
+    {
+        id: "course-002",
+        code: "CAT-BUS-001",
+        name: "Certificate in Business Management",
+        slug: "certificate-business-management",
+        description:
+            "A demo programme introducing business operations, management and communication.",
+        departmentId: "dept-business",
+        level: "certificate",
+        duration: "1 year",
+        studyModes: ["full-time", "part-time", "online"],
+        tuitionFee: 30000,
+        currency: "KES",
+        status: "active",
+        featured: true,
+        image: "/images/courses/business-management.jpg",
+    },
+    {
+        id: "course-003",
+        code: "CAT-ACC-001",
+        name: "Diploma in Accounting",
+        slug: "diploma-accounting",
+        description:
+            "A demo programme covering accounting principles, bookkeeping and financial reporting.",
+        departmentId: "dept-accounting",
+        level: "diploma",
+        duration: "2 years",
+        studyModes: ["full-time", "part-time"],
+        tuitionFee: 40000,
+        currency: "KES",
+        status: "active",
+        featured: true,
+        image: "/images/courses/accounting.jpg",
+    },
+    {
+        id: "course-004",
+        code: "CAT-PRO-001",
+        name: "Professional Computer Applications",
+        slug: "professional-computer-applications",
+        description:
+            "A demo short programme focused on everyday computer applications and digital productivity.",
+        departmentId: "dept-professional",
+        level: "professional",
+        duration: "6 months",
+        studyModes: ["full-time", "part-time", "online"],
+        tuitionFee: 18000,
+        currency: "KES",
+        status: "active",
+        featured: false,
+        image: "/images/courses/computer-applications.jpg",
+    },
+];

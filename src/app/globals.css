@@ -1,26 +1,442 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #0b1220;
+  --foreground: #e5eaf1;
+  --surface: #162235;
+  --surface-card: #1d2b40;
+  --primary: #3978f6;
+  --secondary: #39c6d8;
+  --accent: #d6ac62;
+  --muted: #9ba9ba;
+  --border: #2b3b51;
+}
+
+.light {
+  color-scheme: light;
+  --background: #f5f7fb;
+  --foreground: #101b2d;
+  --surface: #ffffff;
+  --surface-card: #eef2f8;
+  --primary: #2864db;
+  --secondary: #159bad;
+  --accent: #a77a2e;
+  --muted: #637187;
+  --border: #dce3ed;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-card: var(--surface-card);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #3978f6;
+  color: #ffffff;
+}
+
+.container-width {
+  width: min(100% - 40px, 1440px);
+  margin-inline: auto;
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--surface-card) 78%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #ffffff 10%, #39c6d8 55%, #3978f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 640px) {
+  .container-width {
+    width: min(100% - 28px, 1440px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.light .gradient-text {
+  background: linear-gradient(100deg,
+      #101b2d 10%,
+      #087f91 55%,
+      #2864db 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+/* Hero animated typography */
+.gradient-text-hero {
+  background: linear-gradient(100deg,
+      #ffffff 0%,
+      #67e8f9 45%,
+      #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: #67e8f9;
+  animation: cat-cursor-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes cat-cursor-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Reusable ambient floating animation */
+@keyframes cat-float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.cat-float {
+  animation: cat-float 5s ease-in-out infinite;
+}
+
+/* Smooth anchor scrolling */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+
+/* =========================================
+   CAT STUDENT PORTAL — WARM MAROON THEME
+========================================= */
+
+.student-portal {
+  --sp-bg: #f6f0e9;
+  --sp-sidebar: #fffaf5;
+  --sp-header: rgb(255 250 245);
+  --sp-card: #ffffff;
+  --sp-text: #30252a;
+  --sp-muted: #81747a;
+  --sp-primary: #702d3b;
+  --sp-primary-hover: #57212e;
+  --sp-accent: #a94f43;
+  --sp-amber: #d6a45d;
+  --sp-border: #eadfd7;
+  --sp-hover: #f4e9e2;
+  --sp-success: #398365;
+  --sp-danger: #b74747;
+  --sp-danger-bg: #fce9e7;
+
+  color: var(--sp-text);
+  background: var(--sp-bg);
+}
+
+.dark .student-portal {
+  --sp-bg: #241c20;
+  --sp-sidebar: #2b2025;
+  --sp-header: rgb(43 32 37);
+  --sp-card: #34272d;
+  --sp-text: #f7eee9;
+  --sp-muted: #b7a5aa;
+  --sp-primary: #a94f43;
+  --sp-primary-hover: #c76b59;
+  --sp-accent: #e2ad70;
+  --sp-amber: #d6a45d;
+  --sp-border: #49373e;
+  --sp-hover: #423138;
+  --sp-success: #72c69d;
+  --sp-danger: #f08080;
+  --sp-danger-bg: #512e34;
+}
+
+.student-portal button,
+.student-portal a,
+.student-portal input,
+.student-portal select,
+.student-portal textarea {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.student-portal button:focus-visible,
+.student-portal a:focus-visible,
+.student-portal input:focus-visible,
+.student-portal select:focus-visible,
+.student-portal textarea:focus-visible {
+  outline: 2px solid var(--sp-amber);
+  outline-offset: 3px;
+}
+
+.student-portal ::selection {
+  background: var(--sp-primary);
+  color: #ffffff;
+}
+
+
+/* =========================================
+   STAFF & ADMIN PORTAL THEME
+========================================= */
+
+.staff-admin-portal {
+  color-scheme: dark;
+
+  --background: #101a17;
+  --foreground: #e8f0eb;
+  --surface: #172520;
+  --surface-card: #20332b;
+  --primary: #65b88d;
+  --secondary: #e0ad70;
+  --accent: #e0ad70;
+  --muted: #a4b6aa;
+  --border: #30473b;
+
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.light .staff-admin-portal {
+  color-scheme: light;
+
+  --background: #f5f7f2;
+  --foreground: #24332a;
+  --surface: #ffffff;
+  --surface-card: #edf2eb;
+  --primary: #28745b;
+  --secondary: #b8793e;
+  --accent: #b8793e;
+  --muted: #69776d;
+  --border: #dce5dc;
+}
+
+/* Main surfaces */
+.staff-admin-portal [class~="bg-white"],
+.staff-admin-portal [class~="dark:bg-[#18231d]"] {
+  background-color: var(--surface) !important;
+}
+
+.staff-admin-portal [class~="bg-[#f5f7f3]"],
+.staff-admin-portal [class~="bg-[#f8faf7]"],
+.staff-admin-portal [class~="bg-[#eff7f0]"],
+.staff-admin-portal [class~="bg-[#f1f7f2]"],
+.staff-admin-portal [class~="bg-[#f4f7f3]"] {
+  background-color: var(--surface-card) !important;
+}
+
+.staff-admin-portal [class~="dark:bg-[#202e25]"],
+.staff-admin-portal [class~="dark:bg-[#20362a]"] {
+  background-color: var(--surface-card) !important;
+}
+
+/* Borders */
+.staff-admin-portal [class~="border-[#e1e9e2]"],
+.staff-admin-portal [class~="border-[#e8eee8]"],
+.staff-admin-portal [class~="border-[#e3ebe4]"],
+.staff-admin-portal [class~="border-[#e7eee8]"],
+.staff-admin-portal [class~="border-[#dce9df]"] {
+  border-color: var(--border) !important;
+}
+
+.staff-admin-portal [class~="dark:border-white/10"] {
+  border-color: var(--border) !important;
+}
+
+/* Text */
+.staff-admin-portal [class~="text-[#718177]"],
+.staff-admin-portal [class~="text-[#68786e]"],
+.staff-admin-portal [class~="text-[#8a998f]"],
+.staff-admin-portal [class~="text-[#52675a]"] {
+  color: var(--muted) !important;
+}
+
+/* Form elements */
+.staff-admin-portal input,
+.staff-admin-portal textarea,
+.staff-admin-portal select {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+
+.staff-admin-portal input::placeholder,
+.staff-admin-portal textarea::placeholder {
+  color: var(--muted);
+}
+
+.staff-admin-portal input:focus,
+.staff-admin-portal textarea:focus,
+.staff-admin-portal select:focus {
+  outline-color: var(--primary);
+}
+
+/* Theme transitions */
+.staff-admin-portal,
+.staff-admin-portal aside,
+.staff-admin-portal header,
+.staff-admin-portal article,
+.staff-admin-portal section,
+.staff-admin-portal input,
+.staff-admin-portal textarea,
+.staff-admin-portal select {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.staff-admin-portal ::selection {
+  background: var(--primary);
+  color: white;
+}
+
+
+
+/* =========================================
+   CAT ADMIN PORTAL THEME
+========================================= */
+
+.admin-portal {
+    color-scheme: dark;
+    --background: #101a16;
+    --foreground: #eaf1ec;
+    --surface: #17251f;
+    --surface-card: #20352b;
+    --primary: #31966b;
+    --secondary: #d6a45e;
+    --accent: #d6a45e;
+    --muted: #a1b3a7;
+    --border: #30483a;
+
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+}
+
+.light .admin-portal {
+    color-scheme: light;
+    --background: #f5f7f2;
+    --foreground: #24332a;
+    --surface: #ffffff;
+    --surface-card: #edf2eb;
+    --primary: #287653;
+    --secondary: #b8793e;
+    --accent: #b8793e;
+    --muted: #69776d;
+    --border: #dce5dc;
+}
+
+.admin-portal input,
+.admin-portal select,
+.admin-portal textarea {
+    color: var(--foreground);
+}
+
+.admin-portal input::placeholder,
+.admin-portal textarea::placeholder {
+    color: var(--muted);
+}
+
+.admin-portal button,
+.admin-portal a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.admin-portal * {
+    scrollbar-color: var(--border) transparent;
+}
+
+.admin-portal ::selection {
+    background: var(--primary);
+    color: white;
 }
